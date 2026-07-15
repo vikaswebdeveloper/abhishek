@@ -1,0 +1,107 @@
+.cards {
+  grid-column: 2 / span 12;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(auto, 60px));
+  grid-gap: 40px;
+}
+
+.courceCards {
+  display: grid;
+  grid-template-columns: 1fr repeat(12, minmax(auto, 60px)) 1fr;
+  grid-gap: 40px;
+  padding: 30px 0;
+  width: 90vw;
+}
+
+.cardPart {
+  padding-top: 5vh;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.courceHeader {
+  font-size: 3rem;
+  color: rgba(1, 73, 171);
+}
+
+.otro-blockquote {
+  font-size: 1.4rem;
+  width: 60%;
+  margin: 50px auto;
+  font-style: italic;
+  color: #555555;
+  padding: 1.2em 30px 1.2em 75px;
+  border-left: 8px solid grey;
+  line-height: 1.6;
+  position: relative;
+}
+
+.otro-blockquote::before {
+  content: "\201C";
+  color: grey;
+  font-size: 4em;
+  position: absolute;
+  left: 10px;
+  top: -10px;
+}
+
+.otro-blockquote::after {
+  content: "";
+}
+
+.otro-blockquote span {
+  display: block;
+  color: #333333;
+  font-style: normal;
+  font-weight: bold;
+  margin-top: 1em;
+}
+
+@media only screen and (max-width: 768px) {
+  .courceCards {
+    grid-template-columns: 10px repeat(6, 1fr) 10px;
+    grid-gap: 10px;
+  }
+
+  .cards {
+    grid-column: 2 / span 6;
+    grid-gap: 20px;
+  }
+
+  .CCcard__content {
+    padding: 0;
+  }
+  .CCcard__title {
+    height: 100%;
+    margin: 10px;
+  }
+
+  .otro-blockquote {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .counterSection {
+    gap: 2rem;
+    margin-bottom: 4rem;
+  }
+}
+
+@media (max-width: 1000px) {
+  .otro-blockquote {
+    width: 90%;
+  }
+}
+
+@media only screen and (max-width: 500px) {
+  .courceCards {
+    grid-template-columns: 10px repeat(6, 1fr) 10px;
+    width: 100%;
+  }
+  .cards {
+    grid-column: 2 / span 6;
+    grid-gap: 20px;
+  }
+}

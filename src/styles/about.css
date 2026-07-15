@@ -1,0 +1,36 @@
+.about {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex-direction: column;
+  width: 100%;
+  position: relative;
+  margin: 2rem 0;
+}
+
+.about h1 {
+  font-size: 4rem;
+  margin-bottom: 2rem;
+}
+
+.about p {
+  font-size: 1.3rem;
+  width: 70%;
+  line-height: 1.6;
+}
+
+@media screen and (max-width: 1000px) {
+  .about p {
+    width: 90%;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .about h1 {
+    font-size: 3rem;
+  }
+
+  .about p {
+    font-size: 1rem;
+  }
+}
