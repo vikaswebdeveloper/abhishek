@@ -15,9 +15,10 @@ const Navbar = () => {
     <>
       <nav>
         <div className="logo">
-          <a href="/">
+          <Link to="/" aria-label="Global Production and Distribution home">
             <img src={logo} alt="logo" />
-          </a>
+          </Link>
+          <span className="logo-name">GLOBAL<br />PRODUCTION</span>
         </div>
         <ul>
           <li>
@@ -33,16 +34,20 @@ const Navbar = () => {
             <Link to="/contact">Contact Us</Link>
           </li>
         </ul>
-        <div
+        <Link className="nav-catalogue-link" to="/product"><span>Catalogue</span><b>↗</b></Link>
+        <button
+          type="button"
+          aria-label={navbarClass ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={navbarClass}
           className={`hamburger ${hamburgerClass ? "hamburger-active" : ""}`}
           onClick={toggleNav}
         >
           <span className="line"></span>
           <span className="line"></span>
           <span className="line"></span>
-        </div>
+        </button>
       </nav>
-      <div className={`menubar ${navbarClass ? "active" : ""}`}>
+      <div className={`menubar ${navbarClass ? "menubar-active" : ""}`}>
         <ul>
           <li>
             <Link to="/" onClick={toggleNav}>

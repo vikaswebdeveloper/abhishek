@@ -5,13 +5,17 @@ const Footer = () => {
   return (
     <>
       <footer className="footer">
+        <div className="footer__topline">
+          <p>Reusable by design.</p>
+          <span>Jute bags / Global production / 2025</span>
+        </div>
         <div className="container">
           <div className="row">
             <div className="footer-col">
-              <h4>Company</h4>
+              <h4>Global Production<br />& Distribution LLP</h4>
               <ul>
                 <li>
-                  <a href="/">GLOBAL PRODUCTION AND DISTRIBUTION LLP</a>
+                  <a href="/">Thoughtful bags for<br />everyday movement.</a>
                 </li>
               </ul>
             </div>
@@ -33,24 +37,16 @@ const Footer = () => {
               </ul>
             </div>
             <div className="footer-col">
-              <h4>follow us</h4>
+              <h4>Let&apos;s connect</h4>
               <div className="social-links">
-                <a href="#">
-                  <i className="bx bxl-instagram"></i>
-                </a>
-                <a href="#">
-                  <i className="bx bxl-facebook"></i>
-                </a>  
-                <a href="#">
-                  <i className="bx bxl-twitter"></i>
-                </a>
-                <a href="#">
-                  <i className="bx bxl-linkedin"></i>
-                </a>
+                <a href="#" aria-label="Instagram">ig</a>
+                <a href="#" aria-label="Facebook">fb</a>
+                <a href="#" aria-label="LinkedIn">in</a>
               </div>
             </div>
           </div>
         </div>
+        <div className="footer__bottom"><span>© 2025 Global Production and Distribution LLP</span><span>Made to be carried.</span></div>
       </footer>
     </>
   );
