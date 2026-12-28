@@ -1,11 +1,10 @@
-import React from "react";
 import { about } from "../constants/about";
 import "../styles/about.css";
 import aboutImage from "../constants/images/IMG-20250123-WA0019.jpg";
 
 const About = () => {
   return (
-    <main className="terms-page">
+    <main id="main" className="terms-page">
       <section className="terms-hero">
         <div><p className="eyebrow">Before we make it yours</p><h1>A few good<br /><em>things to know.</em></h1></div>
         <img src={aboutImage} alt="Jute tote bag detail" />

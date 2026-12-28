@@ -1,76 +1,67 @@
-import React, { useState } from "react";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import "../styles/navbar.css";
-import { Link } from "react-router-dom";
 import logo from "../constants/images/logo.jpg";
 
-const Navbar = () => {
-  const [navbarClass, setIsNavbarClass] = useState(false);
-  const [hamburgerClass, setIsHamburgerClass] = useState(false);
+const links = [
+  { to: "/", label: "Home", end: true },
+  { to: "/product", label: "Catalogue" },
+  { to: "/terms", label: "T&C" },
+  { to: "/contact", label: "Contact Us" },
+];
 
-  const toggleNav = () => {
-    setIsHamburgerClass(!hamburgerClass);
-    setIsNavbarClass(!navbarClass);
-  };
+const Navbar = () => {
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (event) => event.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  const renderLinks = () =>
+    links.map(({ to, label, end }) => (
+      <li key={to}>
+        <NavLink to={to} end={end}>{label}</NavLink>
+      </li>
+    ));
+
   return (
     <>
-      <nav>
+      <nav className="site-nav" aria-label="Primary">
         <div className="logo">
           <Link to="/" aria-label="Global Production and Distribution home">
-            <img src={logo} alt="logo" />
+            <img src={logo} alt="" width="50" height="50" />
           </Link>
           <span className="logo-name">GLOBAL<br />PRODUCTION</span>
         </div>
-        <ul>
-          <li>
-            <Link to="/">Home</Link>
-          </li>
-          <li>
-            <Link to="/t&c">T&C</Link>
-          </li>
-          <li>
-            <Link to="/product">Product</Link>
-          </li>
-          <li>
-            <Link to="/contact">Contact Us</Link>
-          </li>
-        </ul>
-        <Link className="nav-catalogue-link" to="/product"><span>Catalogue</span><b>↗</b></Link>
+        <ul>{renderLinks()}</ul>
+        <Link className="nav-catalogue-link" to="/product"><span>Catalogue</span><b aria-hidden="true">↗</b></Link>
         <button
           type="button"
-          aria-label={navbarClass ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={navbarClass}
-          className={`hamburger ${hamburgerClass ? "hamburger-active" : ""}`}
-          onClick={toggleNav}
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          className={`hamburger ${open ? "hamburger-active" : ""}`}
+          onClick={() => setOpen((value) => !value)}
         >
           <span className="line"></span>
           <span className="line"></span>
           <span className="line"></span>
         </button>
       </nav>
-      <div className={`menubar ${navbarClass ? "menubar-active" : ""}`}>
-        <ul>
-          <li>
-            <Link to="/" onClick={toggleNav}>
-              Home
-            </Link>
-          </li>
-          <li>
-            <Link to="/t&c" onClick={toggleNav}>
-              T&C
-            </Link>
-          </li>
-          <li>
-            <Link to="/product" onClick={toggleNav}>
-              Product
-            </Link>
-          </li>
-          <li>
-            <Link to="/contact" onClick={toggleNav}>
-              Contact Us
-            </Link>
-          </li>
-        </ul>
+      <div id="mobile-menu" className={`menubar ${open ? "menubar-active" : ""}`} inert={!open ? "" : undefined}>
+        <ul>{renderLinks()}</ul>
       </div>
+      {open && <div className="menu-backdrop" onClick={() => setOpen(false)} aria-hidden="true" />}
     </>
   );
 };

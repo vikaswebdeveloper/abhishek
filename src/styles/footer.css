@@ -116,3 +116,6 @@ ul {
 
   .footer__topline, .footer__bottom { align-items: flex-start; flex-direction: column; gap: 10px; }
 }
+.footer-blurb { font-size: 13px; line-height: 1.7; color: var(--footer-muted); font-weight: 300; max-width: 260px; }
+.footer-col { align-self: flex-start; }
+.footer-col ul li a { text-transform: none; }

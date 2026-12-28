@@ -1,32 +1,35 @@
 import "./App.css";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { lazy } from "react";
-import { Suspense } from "react";
+import { lazy, Suspense } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Loader from "./components/Loader";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import RouteEffects from "./components/RouteEffects";
 
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
-const Navbar = lazy(() => import("./components/Navbar"));
-const Error = lazy(() => import("./pages/Error"));
-const Footer = lazy(() => import("./components/Footer"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Product = lazy(() => import("./pages/Product"));
+const NotFound = lazy(() => import("./pages/Error"));
 
 function App() {
   return (
-    <Router>
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <RouteEffects />
       <Navbar />
       <Suspense fallback={<Loader />}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/t&c" element={<About />} />
+          <Route path="/terms" element={<About />} />
+          <Route path="/t&c" element={<Navigate to="/terms" replace />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/product" element={<Product />} />
-          <Route path="*" element={<Error />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
       <Footer />
-    </Router>
+    </>
   );
 }
 

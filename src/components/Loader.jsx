@@ -1,12 +1,9 @@
-import React from "react";
 import "../styles/loader.css";
 
-const Loader = () => {
-  return (
-    <div id="preloader">
-      <div id="loader"></div>
-    </div>
-  );
-};
+const Loader = () => (
+  <div id="preloader" role="status" aria-label="Loading">
+    <div id="loader"></div>
+  </div>
+);
 
 export default Loader;
